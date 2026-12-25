@@ -1,125 +1,197 @@
-# Expira Gizlilik Politikası | Expira Privacy Policy
+# Expira Privacy Policy | Expira Gizlilik Politikası
 
-**Son güncelleme / Last updated: 30 Ekim / October 30, 2026**
+Last updated: December 25, 2026 | Son güncelleme: 25 Aralık 2026
 
-[English](#english) · [Türkçe](#türkçe)
+**App / Uygulama:** Expira (`com.expira.app.tr`)  
+**Developer / Geliştirici:** AXENVOIR (Cemal Emre Özduran)  
+**Contact / İletişim:** [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com)  
+**Account & Data Deletion / Hesap ve Veri Silme:** [https://axenvoir.github.io/delete-account](https://axenvoir.github.io/delete-account)
+
+- [English](#english)
+- [Türkçe](#türkçe)
+
+---
 
 ## English
 
-### Scope
+### 1. Scope
 
-This notice applies to the Expira Android application (`com.expira.app.tr`). It describes the current app's data practices. It does not govern Android, Google Play, Google Mobile Ads, Google UMP, your device-backup provider, or other services; those providers publish their own privacy terms.
+This Privacy Policy applies to the **Expira** Android application (`com.expira.app.tr`), published by **AXENVOIR** (Cemal Emre Özduran), and describes how the current version handles data. Android, Google Play, Firebase, Google Mobile Ads, Google UMP, Open Food Facts, and your device backup or email providers are governed by their own privacy policies.
 
-### Information stored on your device
+### 2. Data Stored Locally on Your Device
 
-Expira stores the information you enter about products (such as product name, category, expiry date, quantity, and storage location), notes (title and content), and categories in the app's local database on your device. The app also stores limited preferences, including language, onboarding completion, and theme settings. Current support-point balances and owned cosmetic color palettes are stored in the same local database. When upgrading from an older version, the app can import a pre-existing point balance once from a legacy local preference file.
-The app may also keep a simple local flag indicating that a reminder worker's last attempt ended in an error. This flag contains no product details or error text, is used to show a retry option in Settings, and is not included in the backup allowlist.
-If a completed ad reward cannot immediately be saved, the app may temporarily keep an opaque event ID in local preferences so it can retry the same point credit after restart. The ID is removed after the Room save succeeds and is not included in the backup allowlist.
-You may spend points on cosmetic color palettes. Five lifetime points also unlock a permanent Supporter badge. These points and items have no cash or transfer value.
+Expira can be used offline without creating an account. By default, Expira stores the following data locally on your device in its private Room database (`skt_plus.db`) and app preferences:
 
-The current app does not create an Expira user account or operate an Expira server that synchronizes your product or note contents. Search text is used in the active screen and is not kept as a search-history record.
+- **Inventory & Notes:** Product names, categories, expiration dates, quantities, minimum stock levels, storage locations, tags, optional local product photo references, notes (titles, contents, pinned state), and custom categories.
+- **Preferences & Cosmetic Rewards:** App language, theme, dynamic color preference, onboarding state, local referral state, local support-reward point balance, and unlocked cosmetic color palettes.
+- **Operational Markers (Excluded from Backup):** Reminder worker health flags, temporary ad-reward retry event IDs, ad-impression frequency counters, and temporary local crash-recovery markers (exception type and limited stack-frame details, read and removed on next startup).
 
-### Advertising and privacy choices
+Search queries entered in the app are processed only in memory on the active screen and are not stored as a search history.
 
-Expira uses Google Mobile Ads Next-Gen SDK and User Messaging Platform (UMP) SDK. The app requests updated consent information through UMP when it launches. If an AdMob privacy message is required for your region or settings, UMP may present it. When UMP reports that a privacy-options entry is required, the app shows a “Privacy options” entry under Settings > Support to users eligible for ads. Expira requests a rewarded ad only when you start the ad flow; an ad request is made only when the app's purchase-entitlement and consent checks allow it. Watching an ad is optional and is not required to use products, notes, or reminders.
+### 3. Optional Google Sign-In & Cloud Sync (Firebase)
 
-Google's published disclosure for the Mobile Ads Next-Gen SDK says that the SDK may automatically collect and share an IP address; app interactions such as launches, taps, and video views; diagnostic information such as app launch time, hang rate, and energy use; and device or account identifiers such as the Android advertising ID and App Set ID, and, where applicable, identifiers related to signed-in accounts on the device. Google states that these data are used for advertising, analytics, and fraud prevention and are encrypted in transit using TLS. SDK data practices may change with SDK versions and configuration; see Google's current disclosures linked below.
+Signing in with Google is **optional**. If you choose to sign in via **Settings > Cloud Backup & Google Account**, Expira uses **Firebase Authentication** (with Android Credential Manager / Google Sign-In) and **Google Cloud Firestore** to back up and synchronize your inventory across devices.
 
-The ad type and related processing may depend on your consent choices, region, Android settings, and Google's/AdMob's configuration. You can manage Android advertising-ID settings through Android's settings. Expira's app code does not send your product or note contents to an Expira-operated server.
+When Cloud Sync is enabled, Expira collects and stores the following data in your private Cloud Firestore path (`users/{userId}`):
 
-### Google Play purchases
+- **Account Info:** Firebase User ID (`userId`), Google account email address (`email`), and display name (`displayName`).
+- **Synced User Content:** Product records (name, category, expiration date, quantity, minimum stock level, storage location, tags, timestamps) and notes (title, content, pinned state, timestamps).
 
-The current app does not offer a new in-app purchase flow. It uses Google Play Billing to check for previously acquired subscription or one-time purchase entitlements so that existing ad-free rights can continue to be recognized and restored. Google Play processes the associated account and transaction information under Google's terms. Expira receives purchase information needed to determine the applicable entitlement and may acknowledge eligible purchases to Google Play; it does not send purchase information to an Expira-operated backend.
+**What is NOT uploaded to Cloud Firestore:** Optional product photos (`photoUri`), local crash markers, ad-consent preferences, and device-local feedback drafts are **not** uploaded to Cloud Firestore.
 
-### Notifications, backups, and exports
+All communication with Firebase Authentication and Cloud Firestore is encrypted in transit using HTTPS/TLS. Firestore security rules restrict access so only the authenticated owner (`request.auth.uid == userId`) can read, write, or delete their cloud documents.
 
-If you enable reminders and grant notification permission, Expira schedules local notifications on your device using your saved product and expiry-date information. The app does not operate a remote push-notification server. A reminder can contain product names and expiry details in its private notification content. It is marked private and supplies generic public text for Android lock screens that hide private content; the actual preview depends on your device's notification and lock-screen settings.
+### 4. Camera, Barcode Scanning & Product Lookup
 
-Android's backup and device-transfer features may include the app's main database, which contains product/category/note data, the local reward-point balance, and unlocked cosmetic palettes, as well as selected preferences (language, onboarding, and theme). The legacy point-balance preference is also allowlisted temporarily for one-time migration from older versions; pending reward-retry IDs, ad-consent preferences, and reminder-health flags are excluded. On Android 12 and later, Expira's cloud-backup rules opt out if the OS reports that client-side encryption is unavailable. The legacy full-backup rules on Android 11 and earlier do not provide the same encryption-capability check. Android and your Google/device account control whether a backup or transfer occurs, and no backup or transfer is guaranteed.
+Expira requests the Android `CAMERA` permission only when you explicitly start **barcode scanning** or **product photo capture**.
 
-If you export data as a CSV file, Android lets you choose where to save it. Expira does not upload that file to an Expira server. The selected storage, cloud-drive, or sharing provider may process the file under its own terms. Copies you export or back up may remain after you delete the original in Expira, so remove those copies separately if you no longer need them.
+- **Barcode Scanning:** Barcodes are detected on-device using **Google ML Kit Barcode Scanning**. Camera frames are not uploaded to Expira servers.
+- **Online Product Name Lookup:** If a scanned barcode is not found in the app's built-in offline dictionary, Expira sends an HTTPS GET request containing only the scanned barcode string to the public **Open Food Facts API** (`https://world.openfoodfacts.org/api/v0/product/{barcode}.json`) to pre-fill the product name and category suggestion. No personal identifiers or account information are included in this request.
+- **Product Photos:** Photos you capture for products are stored locally on your device and are not uploaded to Expira servers or Cloud Firestore.
 
-### Crash recovery
+### 5. Advertising & Privacy Choices (Google Mobile Ads & UMP)
 
-For local crash recovery, Expira may temporarily save the exception type and a limited number of stack-frame details in the app's private, non-backup storage. The app reads and removes this recovery marker on the next startup. Expira does not send this marker to an Expira crash-reporting server.
+Expira displays optional **Rewarded ads** as well as **Banner** and **Interstitial** ads for free-tier users using the **Google Mobile Ads Next-Gen SDK** and **Google User Messaging Platform (UMP) SDK**. Active Premium subscribers (and users with restored legacy ad-free entitlements) do not see ads.
 
-### Retention and deletion
+- On app launch, Expira queries UMP for up-to-date privacy consent requirements. Where required by regional regulations (such as EEA/UK/Switzerland or applicable US state laws), UMP presents a consent form and provides access to **Settings > Support > Privacy options**.
+- According to Google's published disclosure for the Google Mobile Ads Next-Gen SDK, the SDK may automatically collect and share:
+  - **Approximate location** (inferred from IP address)
+  - **App interactions** (such as app launches, taps, and ad video views)
+  - **Diagnostics and performance data** (crash logs, launch time, hang rate, energy usage)
+  - **Device or other IDs** (Android Advertising ID via `com.google.android.gms.permission.AD_ID`, App Set ID, and related identifiers)
+- Google uses this data for advertising/marketing, analytics, and fraud prevention, security, and compliance. Data transmitted by the SDK is encrypted in transit via TLS.
+- You can reset or limit your Android Advertising ID at any time in your Android device settings.
 
-Your product, category, and note records remain in the app until you delete them, clear the app's storage, or uninstall the app. Android backup copies and CSV files are managed separately by Android or the destination you selected. Expira does not provide an online account from which product or note records can be retrieved or remotely deleted.
+### 6. In-App Purchases & Subscriptions (Google Play Billing)
 
-### Children
+Expira offers optional **Expira Premium** subscriptions (monthly and yearly) and a one-time **Lifetime** purchase, as well as restoration of previously purchased legacy entitlements, through **Google Play Billing**.
 
-Expira is not designed for children. Google Mobile Ads and Google Play may process data under their own policies and the publisher's configured audience, advertising, and consent settings.
+- Payment processing, billing details, and subscription management are handled directly by Google Play under Google's terms and privacy policy.
+- Expira receives only the purchase entitlement tokens and product identifiers required from Google Play Billing to unlock Premium features and remove ads. Expira does not collect or store payment card details.
 
-### Contact and policy changes
+### 7. Local Notifications, Backups & Export/Import
 
-For privacy questions, contact the publisher at [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com). If you email us, the message and sender address you include will be processed to respond to your request; your email provider's terms also apply.
+- **Local Notifications:** If you grant `POST_NOTIFICATIONS` permission, Expira schedules local expiration and low-stock reminders on your device using Android WorkManager. No remote push-notification server is used. Notifications are marked private so Android lock screens configured to hide sensitive content show generic text.
+- **Android Backup & Device Transfer:** If enabled in your Android settings, Android Backup / Device Transfer may include `skt_plus.db` and selected preference files (`app_settings.xml`, `support_reward_preferences.xml`, `expira_referral_preferences.xml`, `theme_prefs.preferences_pb`). On Android 12 and later, cloud backup is automatically disabled if client-side encryption is unavailable.
+- **CSV / JSON Export & Import:** When you export data as CSV or JSON, Android lets you choose the destination. Expira does not upload exported files to an Expira server.
 
-This policy may be updated when the app or its data practices change. The latest version is published at [axenvoir.github.io](https://axenvoir.github.io/).
+### 8. Feedback & Diagnostics
 
-### Third-party privacy information
+If you use **Settings > Send Feedback & Diagnostics**, Expira creates a local support ticket (optionally including non-personal device/app diagnostics such as app version, Android version, device model, product count, locale, and recent local crash fragment) stored in non-backup app storage (`feedback_outbox`). This information is sent externally **only** if you choose to email it to [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com) using your own email app.
 
-- [Google Mobile Ads Next-Gen SDK data disclosure](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)
-- [Google UMP SDK privacy and consent information](https://developers.google.com/admob/android/next-gen/privacy)
+### 9. Account & Data Deletion
+
+You have full control over your data:
+
+- **In-App Account & Cloud Data Deletion:** If you signed in with Google, open **Expira > Settings > Profile > Delete Cloud Account & Data**. Confirming immediately deletes all your synced products, notes, and profile document from Cloud Firestore and deletes your Expira Firebase Authentication account.
+- **Web / Email Deletion Request (without reinstalling):** Visit our dedicated deletion page at [https://axenvoir.github.io/delete-account](https://axenvoir.github.io/delete-account) or email [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com) with the subject `Expira Account Deletion Request`.
+- **Local Device Data:** Delete items directly inside Expira, clear app storage in Android settings, or uninstall the app. Remember to remove any manually exported CSV/JSON files or Android backups separately if you no longer want them.
+
+### 10. Children's Privacy
+
+Expira is not directed to children under the age of 13 (or the equivalent minimum age in your jurisdiction). We do not knowingly collect personal data from children. If you believe a child has provided personal data through Cloud Sync, contact [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com) and we will delete it promptly.
+
+### 11. Contact & Updates
+
+For privacy questions or data deletion requests, contact **AXENVOIR** at [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com). We may update this policy as the app evolves; the latest version is always published at [https://axenvoir.github.io/](https://axenvoir.github.io/).
+
+### Third-Party Privacy Resources
+
 - [Google Privacy Policy](https://policies.google.com/privacy)
-- [Google Play Data safety guidance for developers](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en)
+- [Firebase Privacy & Security](https://firebase.google.com/support/privacy)
+- [Google Mobile Ads Next-Gen SDK Play Data Disclosure](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)
+- [Google UMP SDK Privacy & Consent](https://developers.google.com/admob/android/next-gen/privacy)
+- [Open Food Facts Terms & Privacy](https://world.openfoodfacts.org/terms-of-use)
+
+---
 
 ## Türkçe
 
-### Kapsam
+### 1. Kapsam
 
-Bu bildirim, Expira Android uygulaması (`com.expira.app.tr`) için geçerlidir ve mevcut sürümün veri işleme uygulamalarını açıklar. Android, Google Play, Google Mobile Ads, Google UMP, cihaz yedekleme sağlayıcınız veya diğer hizmetler bu politikanın kapsamında değildir; bu sağlayıcıların kendi gizlilik koşulları bulunur.
+Bu Gizlilik Politikası, **AXENVOIR** (Cemal Emre Özduran) tarafından yayımlanan **Expira** Android uygulaması (`com.expira.app.tr`) için geçerlidir ve mevcut sürümün veri işleme uygulamalarını açıklar. Android, Google Play, Firebase, Google Mobile Ads, Google UMP, Open Food Facts ve cihaz yedekleme veya e-posta sağlayıcılarınız kendi gizlilik politikalarına tabidir.
 
-### Cihazınızda saklanan bilgiler
+### 2. Cihazınızda Yerel Olarak Saklanan Veriler
 
-Expira; ürünler için girdiğiniz ürün adı, kategori, son kullanma tarihi, miktar ve saklama yeri gibi bilgileri, notların başlık ve içeriğini ve kategorileri cihazınızdaki yerel uygulama veritabanında saklar. Uygulama ayrıca dil, ilk kurulumun tamamlanma durumu ve tema ayarları gibi sınırlı tercihleri tutar. Güncel destek puanı bakiyesi ve açılmış kozmetik renk paletleri aynı yerel veritabanındadır. Eski bir sürümden yükseltme sırasında uygulama, önceki yerel tercihler dosyasında bulunan puan bakiyesini bir kez içe aktarabilir.
-Uygulama ayrıca hatırlatıcı çalışanının son denemesinin hata ile bittiğini belirten basit bir yerel işaret tutabilir. Bu işaret ürün ayrıntılarını veya hata metnini içermez; yalnızca Ayarlar'da yeniden deneme seçeneği göstermek için kullanılır ve yedekleme izin listesine dahil değildir.
-Tamamlanan bir reklam ödülü hemen kaydedilemezse uygulama, yeniden başlatma sonrasında aynı puan işlemini tekrar deneyebilmek için yerel tercihlerde geçici, kimlik bilgisi içermeyen bir olay kodu tutabilir. Room kaydı başarılı olduğunda bu kod silinir ve yedekleme izin listesine dahil değildir.
-Puanları kozmetik renk paletlerinin kilidini açmak için harcayabilirsiniz. Ömür boyu kazanılan 5 puan ayrıca kalıcı bir Destekçi rozeti açar. Puanların ve öğelerin nakit veya devredilebilir değeri yoktur.
+Expira hesap oluşturmadan çevrimdışı olarak kullanılabilir. Varsayılan olarak aşağıdaki veriler cihazınızdaki özel Room veritabanında (`skt_plus.db`) ve uygulama tercihlerinde saklanır:
 
-Mevcut uygulama bir Expira kullanıcı hesabı oluşturmaz ve ürün veya not içeriklerinizi eşitleyen Expira sunucusu işletmez. Arama metni açık olan ekranda kullanılır; arama geçmişi olarak saklanmaz.
+- **Envanter ve Notlar:** Ürün adları, kategoriler, son kullanma tarihleri, miktar ve minimum stok seviyeleri, saklama yerleri, etiketler, isteğe bağlı yerel ürün fotoğrafı bağlantıları, notlar (başlık, içerik, sabitleme durumu) ve özel kategoriler.
+- **Tercihler ve Kozmetik Ödüller:** Uygulama dili, tema, dinamik renk tercihi, ilk kurulum durumu, yerel davet durumu, yerel destek puanı bakiyesi ve açılmış kozmetik renk paletleri.
+- **Yedekleme Dışı İşletimsel İşaretler:** Hatırlatıcı çalışanı sağlık işareti, geçici reklam ödülü tekrar-deneme kimliği, reklam gösterim sıklığı sayaçları ve geçici yerel çökme kurtarma işareti (hata türü ve sınırlı çağrı yığını özeti; bir sonraki açılışta okunur ve temizlenir).
 
-### Reklamlar ve gizlilik tercihleri
+Uygulama içi arama metinleri yalnızca açık olan ekranda bellekte işlenir ve arama geçmişi olarak saklanmaz.
 
-Expira, Google Mobile Ads Next-Gen SDK ve User Messaging Platform (UMP) SDK’larını kullanır. Uygulama her açıldığında UMP üzerinden güncel kullanıcı rıza bilgilerini sorgular. AdMob’un bölgeniz veya ayarlarınız için bir gizlilik mesajı gerekiyorsa UMP bu mesajı gösterebilir. UMP uygulama içinden gizlilik seçeneklerine erişim sunulmasını gerekli görürse reklam gösterimine uygun kullanıcılar Ayarlar > Destek bölümündeki “Gizlilik tercihleri” seçeneğini kullanabilir. Expira, ödüllü reklam isteğini yalnızca siz reklam akışını başlattığınızda gönderir; bu istek ancak satın alma hakkı ve rıza kontrolleri uygunsa yapılır. Reklam izlemek isteğe bağlıdır; ürünleri, notları veya hatırlatıcıları kullanmak için zorunlu değildir.
+### 3. İsteğe Bağlı Google ile Giriş ve Bulut Eşitleme (Firebase)
 
-Google’ın Mobile Ads Next-Gen SDK için yayımladığı açıklamaya göre SDK; IP adresini, uygulama etkileşimlerini (uygulamanın açılması, dokunmalar ve video görüntüleme gibi), tanılama bilgilerini (uygulamanın açılma süresi, takılma oranı ve enerji kullanımı gibi) ve Android reklam kimliği ile App Set ID gibi cihaz/hesap tanımlayıcılarını; varsa cihazda oturum açılmış hesaplarla ilişkili diğer tanımlayıcıları otomatik olarak toplayıp paylaşabilir. Google, bu verilerin reklam sunumu, analiz ve sahtekârlığı önleme amaçlarıyla kullanıldığını ve aktarım sırasında TLS ile şifrelendiğini belirtir. SDK’nin veri işleme uygulamaları sürüm ve yapılandırmaya göre değişebilir; güncel açıklamalar aşağıdaki Google bağlantılarında yer alır.
+Google ile giriş yapmak **isteğe bağlıdır**. **Ayarlar > Bulut Yedekleme ve Google Hesabı** bölümünden giriş yapmayı seçerseniz Expira, envanterinizi cihazlar arasında yedeklemek ve eşitlemek için **Firebase Authentication** (Android Credential Manager / Google Sign-In) ve **Google Cloud Firestore** kullanır.
 
-Gösterilen reklamın türü ve buna bağlı veri işleme, gizlilik tercihlerinize, bölgenize, Android ayarlarınıza ve Google/AdMob yapılandırmasına bağlı olabilir. Android reklam kimliğiyle ilgili seçenekleri cihaz ayarlarından yönetebilirsiniz. Expira uygulama kodu ürün veya not içeriklerinizi Expira tarafından işletilen bir sunucuya göndermez.
+Bulut eşitleme etkinleştirildiğinde aşağıdaki veriler yalnızca size ait Cloud Firestore yolunda (`users/{userId}`) saklanır:
 
-### Google Play satın alımları
+- **Hesap Bilgileri:** Firebase Kullanıcı Kimliği (`userId`), Google hesabı e-posta adresi (`email`) ve görünen ad (`displayName`).
+- **Eşitlenen Kullanıcı İçerikleri:** Ürün kayıtları (ad, kategori, son kullanma tarihi, miktar, minimum stok seviyesi, saklama yeri, etiketler, zaman damgaları) ve notlar (başlık, içerik, sabitleme durumu, zaman damgaları).
 
-Mevcut uygulamada yeni uygulama içi satın alma akışı sunulmaz. Daha önce edinilmiş abonelik veya tek seferlik satın alım haklarının tanınması ve geri yüklenebilmesi için Google Play Billing üzerinden mevcut haklar kontrol edilir. İlgili hesap ve işlem bilgileri Google’ın koşulları uyarınca Google Play tarafından işlenir. Expira hak durumunu belirlemek için gerekli satın alma bilgilerini alır ve gerektiğinde eski satın alımların işlendiğini Google Play’e bildirir; satın alma bilgilerini Expira tarafından işletilen bir sunucuya göndermez.
+**Cloud Firestore'a YÜKLENMEYEN veriler:** İsteğe bağlı ürün fotoğrafları (`photoUri`), yerel çökme kayıtları, reklam rızası tercihleri ve yerel geri bildirim taslakları Cloud Firestore'a yüklenmez.
 
-### Bildirimler, yedekleme ve dışa aktarma
+Firebase Authentication ve Cloud Firestore ile tüm iletişim aktarım sırasında HTTPS/TLS ile şifrelenir. Firestore güvenlik kuralları, belgelere yalnızca oturum açmış hesap sahibinin (`request.auth.uid == userId`) erişebilmesini ve silebilmesini zorunlu kılar.
 
-Hatırlatıcıları etkinleştirip bildirim izni verirseniz Expira, kayıtlı ürün ve son kullanma tarihi bilgilerinizi kullanarak cihazınızda yerel bildirimler planlar. Uygulama uzaktan bildirim gönderen bir sunucu işletmez. Bildirimin özel içeriğinde ürün adları ve son kullanma bilgileri bulunabilir. Bildirim özel olarak işaretlenir ve Android özel içeriği kilit ekranında gizlediğinde genel bir Expira metni sunar; gerçek önizleme cihazınızın bildirim ve kilit ekranı ayarlarına bağlıdır.
+### 4. Kamera, Barkod Tarama ve Ürün Bilgisi Sorgulama
 
-Android yedekleme veya cihazlar arası aktarım özellikleri etkin ve destekleniyorsa ürün/kategori/not verileri, yerel ödül puanı bakiyesi ve açılmış kozmetik paletleri içeren ana veritabanını ve seçili tercihleri (dil, ilk kurulum durumu ve tema) yedeklemeye veya aktarmaya dahil edebilir. Eski puan bakiyesini tek seferlik içe aktarmak için önceki sürümün yerel puan tercih dosyası da geçici olarak izin listesindedir; bekleyen ödül tekrar-deneme kimlikleri, reklam rızası tercihleri ve hatırlatıcı sağlık işaretleri yedeklenmez. Android 12 ve üzeri bulut yedeklemesi, işletim sistemi istemci tarafı şifrelemenin kullanılamadığını bildirirse devre dışı bırakılır. Android 11 ve altındaki eski tam yedekleme kuralları aynı şifreleme-yeteneği kontrolünü sağlamaz. Yedekleme veya aktarım yapılıp yapılmayacağını Android ve Google/cihaz hesabı ayarlarınız belirler; yedekleme veya aktarım garanti edilmez.
+Expira, Android `CAMERA` iznini yalnızca siz **barkod tarama** veya **ürün fotoğrafı çekme** işlemini başlattığınızda ister.
 
-Verileri CSV olarak dışa aktarırsanız dosyanın kaydedileceği yeri Android üzerinden siz seçersiniz. Expira bu dosyayı kendi sunucusuna yüklemez. Seçtiğiniz depolama, bulut sürücüsü veya paylaşım sağlayıcısı dosyayı kendi koşullarına göre işleyebilir. Dışa aktardığınız veya yedeklenen kopyalar Expira’daki asıl veriyi sildikten sonra da kalabilir; artık istemiyorsanız bu kopyaları ayrıca silin.
+- **Barkod Tarama:** Barkodlar **Google ML Kit Barcode Scanning** kullanılarak cihaz üzerinde taranır; kamera görüntüleri Expira sunucularına gönderilmez.
+- **Çevrimiçi Ürün Adı Sorgulama:** Taranan barkod uygulamanın yerleşik çevrimdışı sözlüğünde bulunamazsa, ürün adı ve kategori önerisi getirmek amacıyla yalnızca barkod numarası HTTPS üzerinden kamuya açık **Open Food Facts API** (`https://world.openfoodfacts.org/api/v0/product/{barcode}.json`) servisine gönderilir. Bu istekte hiçbir kişisel veri veya hesap kimliği yer almaz.
+- **Ürün Fotoğrafları:** Ürünler için çektiğiniz fotoğraflar yalnızca cihazınızda yerel olarak saklanır; Expira sunucularına veya Cloud Firestore'a yüklenmez.
 
-### Çökme kurtarma
+### 5. Reklamlar ve Gizlilik Tercihleri (Google Mobile Ads ve UMP)
 
-Yerel çökme kurtarma için Expira, hata türünü ve sınırlı sayıda çağrı yığını ayrıntısını uygulamanın özel, yedeklenmeyen depolama alanına geçici olarak kaydedebilir. Uygulama bir sonraki açılışta bu kurtarma işaretini okur ve siler. Expira bu işareti Expira tarafından işletilen bir çökme raporlama sunucusuna göndermez.
+Expira, ücretsiz kullanım planındaki kullanıcılara **Google Mobile Ads Next-Gen SDK** ve **Google User Messaging Platform (UMP) SDK** aracılığıyla isteğe bağlı **Ödüllü (Rewarded)** reklamların yanı sıra **Banner** ve **Geçiş (Interstitial)** reklamları gösterebilir. Aktif Premium aboneleri (veya geri yüklenmiş reklamsız kullanım hakkına sahip kullanıcılar) reklam görmez.
 
-### Saklama ve silme
+- Uygulama açılışında UMP üzerinden güncel gizlilik rızası gereksinimleri sorgulanır. Bölgenizdeki yasal düzenlemeler gerektiriyorsa UMP rıza formu gösterilir ve **Ayarlar > Destek > Gizlilik tercihleri** üzerinden tercihlerinizi güncelleyebilirsiniz.
+- Google'ın Mobile Ads Next-Gen SDK için yayımladığı veri açıklamasına göre SDK aşağıdaki verileri otomatik olarak toplayıp paylaşabilir:
+  - **Yaklaşık konum** (IP adresinden türetilen)
+  - **Uygulama etkileşimleri** (uygulama açılışları, dokunmalar, reklam video görüntülemeleri)
+  - **Tanılama ve performans verileri** (çökme günlükleri, açılış süresi, takılma oranı, enerji kullanımı)
+  - **Cihaz veya diğer kimlikler** (`com.google.android.gms.permission.AD_ID` izniyle Android Reklam Kimliği, App Set ID ve ilişkili tanımlayıcılar)
+- Google bu verileri reklam/pazarlama, analiz ve sahtekârlığı önleme, güvenlik ve uyumluluk amaçlarıyla kullanır; aktarım sırasında TLS ile şifreler.
+- Android cihaz ayarlarından reklam kimliğinizi dilediğiniz zaman sıfırlayabilir veya sınırlandırabilirsiniz.
 
-Ürün, kategori ve not kayıtlarınız; siz onları uygulama içinden silene, uygulama depolamasını temizleyene veya uygulamayı kaldırana kadar cihazda kalır. Android yedekleri ve CSV dosyaları Android ya da seçtiğiniz hedef tarafından ayrıca yönetilir. Expira, ürün veya not kayıtlarını uzaktan görüntüleyip silebileceğiniz çevrimiçi bir kullanıcı hesabı sunmaz.
+### 6. Uygulama İçi Satın Alımlar ve Abonelikler (Google Play Billing)
 
-### Çocuklar
+Expira, **Google Play Billing** üzerinden isteğe bağlı **Expira Premium** abonelikleri (aylık ve yıllık), tek seferlik **Ömür Boyu (Lifetime)** satın alım ve önceki satın alımları geri yükleme olanağı sunar.
 
-Expira çocuklara yönelik tasarlanmamıştır. Google Mobile Ads ve Google Play verileri kendi politikalarına ve yayıncının yapılandırdığı hedef kitle, reklam ve izin ayarlarına göre işleyebilir.
+- Ödeme işlemleri, faturalandırma ve abonelik yönetimi doğrudan Google Play tarafından, Google'ın koşulları ve gizlilik politikası kapsamında gerçekleştirilir.
+- Expira yalnızca Premium haklarını etkinleştirmek ve reklamları kaldırmak için gereken satın alma doğrulama bilgilerini alır; kredi kartı veya ödeme aracı bilgisi toplamaz ve saklamaz.
 
-### İletişim ve politika değişiklikleri
+### 7. Yerel Bildirimler, Yedekleme ve Dışa/İçe Aktarma
 
-Gizlilikle ilgili sorularınız için yayıncıya [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com) adresinden ulaşabilirsiniz. Bize e-posta gönderirseniz talebinize yanıt vermek için e-posta içeriğiniz ve gönderici adresiniz işlenir; e-posta sağlayıcınızın koşulları da geçerlidir.
+- **Yerel Bildirimler:** `POST_NOTIFICATIONS` iznini verirseniz Expira, Android WorkManager ile cihazınızda yerel son kullanma tarihi ve düşük stok bildirimleri planlar. Uzaktan bildirim sunucusu kullanılmaz. Bildirimler gizli içerik olarak işaretlenir.
+- **Android Yedekleme ve Cihaz Aktarımı:** Cihaz ayarlarınızda etkinse Android yedekleme/aktarım özelliği `skt_plus.db` ve seçili tercih dosyalarını (`app_settings.xml`, `support_reward_preferences.xml`, `expira_referral_preferences.xml`, `theme_prefs.preferences_pb`) dahil edebilir. Android 12 ve sonrasında istemci tarafı şifreleme desteklenmiyorsa bulut yedeklemesi otomatik olarak devre dışı bırakılır.
+- **CSV / JSON Dışa ve İçe Aktarma:** Dışa aktardığınız dosyaların kaydedileceği hedefi Android üzerinden siz seçersiniz; Expira bu dosyaları kendi sunucusuna yüklemez.
 
-Uygulama veya veri işleme uygulamaları değiştiğinde bu politika güncellenebilir. En güncel sürüm [axenvoir.github.io](https://axenvoir.github.io/) adresinde yayımlanır.
+### 8. Geri Bildirim ve Tanılama
 
-### Üçüncü taraf gizlilik bilgileri
+**Ayarlar > Geri Bildirim ve Günlük Gönder** özelliğini kullandığınızda Expira yerel bir destek kaydı oluşturur (isteğe bağlı olarak uygulama sürümü, Android sürümü, cihaz modeli, ürün sayısı, dil ve son yerel çökme özeti gibi kişisel olmayan tanılama bilgileriyle birlikte) ve yedeklenmeyen `feedback_outbox` klasöründe tutar. Bu bilgiler yalnızca siz kendi e-posta uygulamanızla [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com) adresine göndermeyi seçerseniz dışarı aktarılır.
 
-- [Google Mobile Ads Next-Gen SDK veri açıklaması](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)
-- [Google UMP SDK gizlilik ve izin bilgileri](https://developers.google.com/admob/android/next-gen/privacy)
+### 9. Hesap ve Veri Silme
+
+Verileriniz üzerinde tam kontrole sahipsiniz:
+
+- **Uygulama İçinden Hesap ve Bulut Verilerini Silme:** Google ile giriş yaptıysanız **Expira > Ayarlar > Profil > Bulut Hesabını ve Verilerini Sil** adımlarını izleyin. Onayladığınızda Cloud Firestore'daki tüm eşitlenen ürünleriniz, notlarınız, profil belgeniz ve Expira Firebase Authentication hesabınız anında ve kalıcı olarak silinir.
+- **Web / E-posta ile Silme Talebi (uygulamayı yeniden yüklemeden):** Özel hesap silme sayfamızı ziyaret edin: [https://axenvoir.github.io/delete-account](https://axenvoir.github.io/delete-account) veya `Expira Hesap Silme Talebi` konusuyla [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com) adresine e-posta gönderin.
+- **Cihazdaki Yerel Veriler:** Verileri uygulama içinden silebilir, Android ayarlarından uygulama depolamasını temizleyebilir veya uygulamayı kaldırabilirsiniz. Dışa aktardığınız CSV/JSON dosyalarını veya Android yedeklerini artık istemiyorsanız ayrıca silin.
+
+### 10. Çocukların Gizliliği
+
+Expira 13 yaşın altındaki çocuklara yönelik tasarlanmamıştır. Çocuklardan bilerek kişisel veri toplamıyoruz. Bir çocuğun Bulut Eşitleme üzerinden kişisel veri paylaştığını düşünüyorsanız [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com) adresinden bize ulaşın; ilgili kayıtları derhal silelim.
+
+### 11. İletişim ve Politika Değişiklikleri
+
+Gizlilik sorularınız veya veri silme talepleriniz için **AXENVOIR** ile [axenvoir@yahoo.com](mailto:axenvoir@yahoo.com) adresinden iletişime geçebilirsiniz. Bu politika uygulama güncellendikçe yenilenebilir; güncel sürüm her zaman [https://axenvoir.github.io/](https://axenvoir.github.io/) adresinde yayımlanır.
+
+### Üçüncü Taraf Gizlilik Kaynakları
+
 - [Google Gizlilik Politikası](https://policies.google.com/privacy)
-- [Google Play geliştirici Data Safety rehberi](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en)
+- [Firebase Gizlilik ve Güvenlik](https://firebase.google.com/support/privacy)
+- [Google Mobile Ads Next-Gen SDK Veri Açıklaması](https://developers.google.com/admob/android/next-gen/privacy/play-data-disclosure)
+- [Google UMP SDK Gizlilik ve Rıza Bilgileri](https://developers.google.com/admob/android/next-gen/privacy)
+- [Open Food Facts Kullanım Koşulları ve Gizlilik](https://world.openfoodfacts.org/terms-of-use)
